@@ -1,0 +1,7 @@
+{
+  "name": "sdlc",
+  "description": "Takes an assignment from intake to code the engineer can defend: spec, design, plan, build in slices, review and defense",
+  "version": "1.0.0",
+  "author": { "name": "Yossi Green" },
+  "keywords": ["sdlc", "process", "interview", "spec", "design", "review"]
+}

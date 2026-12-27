@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "sdlc-plugin",
+  "description": "An AI-native software development process for Claude Code, with the engineer in charge",
+  "owner": { "name": "Yossi Green" },
+  "plugins": [
+    {
+      "name": "sdlc",
+      "description": "Takes an assignment from intake to code the engineer can defend: spec, design, plan, build in slices, review and defense",
+      "source": "./plugins/sdlc",
+      "category": "development"
+    }
+  ]
+}

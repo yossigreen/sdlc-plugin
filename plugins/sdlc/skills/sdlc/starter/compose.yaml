@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    labels:
+      # Marks databases created from this template, so a new project can stop an old one that holds the port.
+      sdlc.starter: 'true'
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      # 5440 on the host, because 5432 is often taken by another local Postgres.
+      - '127.0.0.1:5440:5432'
+    healthcheck:
+      # Over TCP: during first-time setup Postgres accepts only socket connections, so this waits for the real start.
+      test: ['CMD', 'pg_isready', '--host', '127.0.0.1', '--username', 'app']
+      interval: 1s
+      timeout: 3s
+      retries: 30
